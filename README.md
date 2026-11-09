@@ -59,6 +59,22 @@ A modern web application specifically engineered to boost calculation speed for 
      - Immediate step-by-step logical proof after answering.
      - Save & Log Drill Session directly into performance tracking.
 
+6. **⭕ Bank Reasoning & Quant Visual Deduction Studio**:
+   - Comprehensive interactive visual proof engine for high-frequency bank exam traps across both **Reasoning Ability** and **Quantitative Aptitude** (SBI PO/Clerk, IBPS PO/Clerk, RRB PO/Clerk, RBI Grade B).
+   - **🧠 Reasoning Visual Deduction Topics**:
+     1. **⭕ Syllogisms**: *"Only a Few"* dual-constraint, *"Only"* exclusive padlock barrier, *Either/Or* complementary pairs, *All + Some Not* directional check, and *Transitive "No"* shield fortress.
+     2. **🧭 Direction & Distance**: Sunrise & Sunset shadow direction rules (Morning shadow = West $\implies$ Right is West $\implies$ Facing South), Pythagorean displacement vs total distance, cumulative angle rotations (CW vs ACW grouping), and relative facing inversion ($A \text{ w.r.t } B$).
+     3. **👥 Blood Relations (Family Tree)**: *"Only Son"* vs *"Only Child"* gender forcing traps ($P^{(-)}$ mother with only son $R^{(+)} \implies$ child $Q^{(-)}$ is forced female), Maternal vs Paternal uncle/aunt linkages, and indirect dialogue photograph parsing.
+     4. **👑 Inequalities (King-Queen-Soldier)**: King ($>$) priority ladder, opposing sign gate blockages ($A > B < C \implies$ Blocked/False), and $\ge$ Either-Or splits ($>$ vs $=$).
+   - **⚡ Quantitative Aptitude Visual Deduction Topics**:
+     5. **⚖️ Quadratic Equations ($x$ vs $y$)**: The 2-second Both-Negative Constant $CND$ rule ($c_1 < 0, c_2 < 0 \implies CND$ without factorizing), Universal Root Sign Inversion Matrix ($(-, +) \rightarrow (+, +)$ vs $(+, +) \rightarrow (-, -)$), and coefficient cross-scaling.
+     6. **🚂 Speed, Trains & Boats**: Train crossing platform/bridge ($D = L_{train} + L_{plat}$) vs pole/man ($D = L_{train}$), relative speed in opposite ($S_1 + S_2$) vs same direction ($S_1 - S_2$), and boats & streams half-sum still water theorem ($u = \frac{D+U}{2}, v = \frac{D-U}{2}$).
+     7. **⏳ Time & Work / Pipes**: "% More Efficient" inverse ratio law ($8:5$ efficiency $\implies 5:8$ time ratio), alternating days cycle & fractional remainder work, and inlet plus leak cistern rates.
+     8. **🧪 Mixture & Alligation**: The Alligation Cross Rule ($(D - M) : (M - C)$ quantity balance), and repeated dilution formula ($P(1 - y/V)^n$).
+     9. **📈 Simple & Compound Interest**: 2-year $CI - SI$ difference formula ($D_2 = P \cdot (R/100)^2$), and 3-year $CI - SI$ multiplier theorem.
+   - **Quiz Mode (Hide Answers)**: Conceals deduction answers behind `? Reveal` buttons for active retrieval practice.
+   - **Interactive Proof Evaluator**: Click any conclusion row to instantly highlight the 10-second animated SVG visual proof, vector diagrams, and bank exam cheat codes.
+
 6. **📈 Advanced Data Analytics & RRB PO Performance Telemetry Studio**:
    - **Interactive Multi-Mode Graphs**:
      - 📈 **Speed (CPM) Progression Trend**: Chronological velocity curve with SBI PO cutoff (38 CPM) and RBI benchmark (45 CPM) reference lines, with Quant vs Reasoning color-coded nodes.

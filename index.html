@@ -12,13 +12,13 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 
 <body class="theme-light">
-  <div id="app" class="app-container">
-    <!-- Top Navigation Header -->
-    <header class="app-header">
+  <!-- Top Navigation Header (Connected flush to top edge) -->
+  <header class="app-header">
+    <div class="app-header-inner">
       <div class="brand">
         <div class="brand-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -75,8 +75,10 @@
           ⌨️
         </button>
       </div>
-    </header>
+    </div>
+  </header>
 
+  <div id="app" class="app-container">
     <!-- Main Content Area -->
     <main class="main-content">
 
@@ -533,6 +535,9 @@
               <button class="reasoning-mode-btn active" id="reasoning-mode-drill-btn" data-mode="drill">
                 <span>⚡ Live Speed Drill</span>
               </button>
+              <button class="reasoning-mode-btn" id="reasoning-mode-venn-btn" data-mode="venn">
+                <span>⭕ Visual Deduction Studio</span>
+              </button>
               <button class="reasoning-mode-btn" id="reasoning-mode-rules-btn" data-mode="rules">
                 <span>📜 Golden Rules &amp; Cheat Codes</span>
               </button>
@@ -637,6 +642,152 @@
                   <div class="rq-exp-body">
                     <strong>Logical Step-by-Step Proof:</strong>
                     <p id="rq-exp-content"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SYLLOGISM VENN DIAGRAM VISUALIZER VIEW -->
+          <div class="reasoning-view" id="reasoning-venn-view" style="display: none;">
+            <div class="venn-viz-container glass-panel">
+              <!-- Top Header & Quiz Switch -->
+              <div class="venn-viz-header">
+                <div class="venn-viz-header-content">
+                  <div class="venn-viz-title-wrap">
+                    <div class="venn-badge-pill">INTERACTIVE VISUAL DEDUCTION STUDIO</div>
+                    <h2 class="venn-viz-title">Bank Reasoning &amp; Quant Visualizer</h2>
+                    <p class="venn-viz-subtitle">Toggle high-frequency exam traps across Reasoning &amp; Quant to inspect 10-second visual proofs</p>
+                  </div>
+                  <div class="venn-quiz-toggle-container">
+                    <label class="venn-toggle-switch" for="venn-quiz-toggle" title="Hide/Show deduction answers">
+                      <input type="checkbox" id="venn-quiz-toggle" class="venn-toggle-input" checked>
+                      <span class="venn-toggle-track">
+                        <span class="venn-toggle-thumb"></span>
+                      </span>
+                      <span class="venn-toggle-label">Quiz Mode (Hide Answers)</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Topic Category Selector Strip (Reasoning & Quant) -->
+                <div class="venn-topics-strip" id="venn-topics-strip" role="tablist" aria-label="Select Deduction Topic">
+                  <span class="topic-group-header">🧠 REASONING:</span>
+                  <button class="venn-topic-tab active" data-topic="syllogisms" role="tab" aria-selected="true">⭕ Syllogisms</button>
+                  <button class="venn-topic-tab" data-topic="direction" role="tab" aria-selected="false">🧭 Direction Sense</button>
+                  <button class="venn-topic-tab" data-topic="family" role="tab" aria-selected="false">👥 Blood Relations</button>
+                  <button class="venn-topic-tab" data-topic="inequalities" role="tab" aria-selected="false">👑 Inequalities</button>
+                  
+                  <span class="topic-group-header quant-header">⚡ QUANT (MATH):</span>
+                  <button class="venn-topic-tab" data-topic="quadratics" role="tab" aria-selected="false">⚖️ Quadratic Eqns</button>
+                  <button class="venn-topic-tab" data-topic="trains" role="tab" aria-selected="false">🚂 Speed &amp; Trains</button>
+                  <button class="venn-topic-tab" data-topic="time_work" role="tab" aria-selected="false">⏳ Time &amp; Work</button>
+                  <button class="venn-topic-tab" data-topic="alligation" role="tab" aria-selected="false">🧪 Mixture &amp; Alligation</button>
+                  <button class="venn-topic-tab" data-topic="ci_si" role="tab" aria-selected="false">📈 CI vs SI</button>
+                </div>
+
+                <!-- Scenario Selection Pills Strip -->
+                <div class="venn-scenarios-strip" id="venn-scenarios-strip" role="tablist" aria-label="Exam Trap Scenarios">
+                  <button class="venn-scenario-pill" data-scenario="1" role="tab" aria-selected="false">1. "Only a Few" Trap</button>
+                  <button class="venn-scenario-pill" data-scenario="2" role="tab" aria-selected="false">2. "Only" Lock</button>
+                  <button class="venn-scenario-pill" data-scenario="3" role="tab" aria-selected="false">3. Either / Or Pair</button>
+                  <button class="venn-scenario-pill active" data-scenario="4" role="tab" aria-selected="true">4. All + Some Not</button>
+                  <button class="venn-scenario-pill" data-scenario="5" role="tab" aria-selected="false">5. Transitive "No" Shield</button>
+                </div>
+              </div>
+
+              <!-- Main Two-Column Visualizer Layout -->
+              <div class="venn-viz-grid">
+                <!-- Left Column: Scenario Statements & SVG Proof Canvas -->
+                <div class="venn-left-col">
+                  <!-- Scenario Premises Card -->
+                  <div class="venn-scenario-card">
+                    <div class="venn-scenario-heading" id="venn-scenario-heading">Scenario 4: All + Some Not Direction Check</div>
+                    <div class="venn-premises-list" id="venn-premises-list">
+                      <!-- Rendered dynamically -->
+                    </div>
+                  </div>
+
+                  <!-- Active Proof Stage Card -->
+                  <div class="venn-proof-stage-card">
+                    <div class="venn-proof-stage-header">
+                      <div class="venn-active-proof-tag" id="venn-active-proof-tag">ACTIVE PROOF: C1</div>
+                      <div class="venn-proof-actions">
+                        <button class="btn btn-outline btn-xs" id="venn-replay-btn" title="Replay visual proof animation (Hotkey: R)">
+                          <span>▶ Replay Proof</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- SVG Venn Canvas -->
+                    <div class="venn-canvas-wrapper" id="venn-canvas-wrapper">
+                      <svg id="venn-svg-canvas" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet">
+                        <!-- Dynamic SVG rendered by syllogism-visualizer.js -->
+                      </svg>
+                    </div>
+
+                    <!-- Legend Bar matching screenshot -->
+                    <div class="venn-legend-bar" id="venn-legend-bar">
+                      <div class="venn-legend-item">
+                        <span class="legend-dot dot-overlap"></span>
+                        <span>Overlap / Some</span>
+                      </div>
+                      <div class="venn-legend-item">
+                        <span class="legend-dot dot-restriction"></span>
+                        <span>Restriction (✕ / Dot)</span>
+                      </div>
+                      <div class="venn-legend-item">
+                        <span class="legend-dot dot-possibility"></span>
+                        <span>Possibility Shift</span>
+                      </div>
+                      <div class="venn-legend-item">
+                        <span class="legend-dot dot-shield"></span>
+                        <span>"No" Barrier</span>
+                      </div>
+                    </div>
+
+                    <!-- Active Proof Explanation / 10-Second Takeaway -->
+                    <div class="venn-proof-takeaway" id="venn-proof-takeaway">
+                      <div class="venn-takeaway-header">
+                        <span class="takeaway-icon" id="venn-takeaway-icon">💡</span>
+                        <span class="takeaway-title" id="venn-takeaway-title">10-Second Visual Proof</span>
+                      </div>
+                      <p class="takeaway-text" id="venn-takeaway-text"></p>
+                      <div class="venn-exam-hack" id="venn-exam-hack">
+                        <span class="hack-label">⚡ Bank Exam Hack:</span>
+                        <span class="hack-text" id="venn-hack-text"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Column: Conclusion Evaluator -->
+                <div class="venn-right-col">
+                  <div class="venn-evaluator-card">
+                    <div class="venn-evaluator-header">
+                      <div>
+                        <h3 class="venn-evaluator-title">Conclusion Evaluator</h3>
+                        <span class="venn-evaluator-subtitle">Click row to highlight proof</span>
+                      </div>
+                      <div class="venn-evaluator-controls">
+                        <button class="btn btn-outline btn-xs" id="venn-reveal-all-btn" title="Reveal all conclusion answers">
+                          <span>👁️ Reveal All</span>
+                        </button>
+                        <button class="btn btn-outline btn-xs" id="venn-hide-all-btn" title="Hide all answers for re-testing">
+                          <span>🔒 Reset</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="venn-conclusions-list" id="venn-conclusions-list" role="list">
+                      <!-- Dynamically rendered conclusion rows -->
+                    </div>
+
+                    <!-- Syllogism Rule Quick Reference Tip -->
+                    <div class="venn-quick-rule-card">
+                      <div class="quick-rule-title">🎯 Exam Golden Rule for this Trap:</div>
+                      <div class="quick-rule-body" id="venn-quick-rule-body"></div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1106,8 +1257,9 @@
   <script src="js/tricks-data.js"></script>
   <script src="js/engine.js"></script>
   <script src="js/reasoning.js"></script>
+  <script src="js/syllogism-visualizer.js?v=2"></script>
   <script src="js/analytics.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/app.js?v=2"></script>
 </body>
 
 </html>

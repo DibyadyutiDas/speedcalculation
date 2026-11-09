@@ -176,8 +176,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Reasoning DOM
     reasoningModeDrillBtn: document.getElementById('reasoning-mode-drill-btn'),
+    reasoningModeVennBtn: document.getElementById('reasoning-mode-venn-btn'),
     reasoningModeRulesBtn: document.getElementById('reasoning-mode-rules-btn'),
     reasoningDrillView: document.getElementById('reasoning-drill-view'),
+    reasoningVennView: document.getElementById('reasoning-venn-view'),
     reasoningRulesView: document.getElementById('reasoning-rules-view'),
     reasoningTopicChips: document.querySelectorAll('.reasoning-chip'),
     reasoningLevelChips: document.querySelectorAll('.reasoning-level-chip'),
@@ -275,8 +277,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     state.currentTab = tabId;
 
-    // Reset window horizontal scroll to 0 to prevent any page horizontal offset
-    window.scrollTo({ left: 0 });
+    // Reset window scroll to top and left on tab switch
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 
     if (tabId === 'analytics') {
       window.analyticsManager.renderDashboard();
@@ -1481,24 +1483,36 @@ document.addEventListener('DOMContentLoaded', () => {
   function initReasoningModule() {
     if (!dom.reasoningModeDrillBtn || !dom.reasoningModeRulesBtn) return;
 
-    // Mode Toggle (Live Drill vs Rules)
-    dom.reasoningModeDrillBtn.addEventListener('click', () => {
-      state.reasoningMode = 'drill';
-      dom.reasoningModeDrillBtn.classList.add('active');
-      dom.reasoningModeRulesBtn.classList.remove('active');
-      dom.reasoningDrillView.style.display = 'block';
-      dom.reasoningRulesView.style.display = 'none';
-      if (!state.reasoningCurrentQ) loadNextReasoningQuestion();
-    });
+    function setReasoningMode(mode) {
+      state.reasoningMode = mode;
 
-    dom.reasoningModeRulesBtn.addEventListener('click', () => {
-      state.reasoningMode = 'rules';
-      dom.reasoningModeRulesBtn.classList.add('active');
-      dom.reasoningModeDrillBtn.classList.remove('active');
-      dom.reasoningDrillView.style.display = 'none';
-      dom.reasoningRulesView.style.display = 'block';
-      renderReasoningRules();
-    });
+      if (dom.reasoningModeDrillBtn) dom.reasoningModeDrillBtn.classList.toggle('active', mode === 'drill');
+      if (dom.reasoningModeVennBtn) dom.reasoningModeVennBtn.classList.toggle('active', mode === 'venn');
+      if (dom.reasoningModeRulesBtn) dom.reasoningModeRulesBtn.classList.toggle('active', mode === 'rules');
+
+      if (dom.reasoningDrillView) dom.reasoningDrillView.style.display = mode === 'drill' ? 'block' : 'none';
+      if (dom.reasoningVennView) dom.reasoningVennView.style.display = mode === 'venn' ? 'block' : 'none';
+      if (dom.reasoningRulesView) dom.reasoningRulesView.style.display = mode === 'rules' ? 'block' : 'none';
+
+      if (mode === 'drill') {
+        if (!state.reasoningCurrentQ) loadNextReasoningQuestion();
+      } else if (mode === 'venn') {
+        if (window.syllogismVisualizer) {
+          window.syllogismVisualizer.init();
+        }
+      } else if (mode === 'rules') {
+        renderReasoningRules();
+      }
+    }
+
+    // Mode Toggle (Live Drill vs Venn Visualizer vs Rules)
+    dom.reasoningModeDrillBtn.addEventListener('click', () => setReasoningMode('drill'));
+    if (dom.reasoningModeVennBtn) {
+      dom.reasoningModeVennBtn.addEventListener('click', () => setReasoningMode('venn'));
+    }
+    dom.reasoningModeRulesBtn.addEventListener('click', () => setReasoningMode('rules'));
+
+    window.setReasoningMode = setReasoningMode;
 
     // Topic Filter Chips
     dom.reasoningTopicChips.forEach(chip => {
@@ -1668,7 +1682,16 @@ document.addEventListener('DOMContentLoaded', () => {
         dom.rqExpStatusIcon.textContent = '✗';
         dom.rqExpStatusText.textContent = `INCORRECT. Correct Option was ${letters[state.reasoningCurrentQ.correctIndex]}`;
       }
-      dom.rqExpContent.textContent = state.reasoningCurrentQ.explanation;
+      if (state.reasoningCurrentQ.type === 'syllogisms') {
+        dom.rqExpContent.innerHTML = `${state.reasoningCurrentQ.explanation}
+          <div style="margin-top: 0.75rem;">
+            <button class="btn btn-outline btn-xs" onclick="window.openSyllogismVisualizer(1)">
+              <span>⭕ Inspect Visual Proof in Venn Visualizer →</span>
+            </button>
+          </div>`;
+      } else {
+        dom.rqExpContent.textContent = state.reasoningCurrentQ.explanation;
+      }
     }
 
     // Update Reasoning HUD
@@ -1766,6 +1789,11 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="ex-conclusions">
             ${rule.example.conclusions.map(c => `<div>• ${c}</div>`).join('')}
           </div>
+          ${rule.category === 'Syllogisms' ? `
+            <button class="btn btn-primary btn-xs" style="margin-top: 0.85rem;" onclick="window.openSyllogismVisualizer(1)">
+              <span>⭕ Open Syllogism Venn Visualizer (Interactive Proofs) →</span>
+            </button>
+          ` : ''}
         </div>
       </div>
     `).join('');
